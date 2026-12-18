@@ -1,0 +1,38 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Connect to Keenetic router",
+        "description": "Use the router's web interface port (80) and an account that can sign in to the web interface.",
+        "data": {
+          "host": "Host (IPv4 address)",
+          "username": "Username",
+          "password": "Password",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the router",
+      "invalid_auth": "Invalid username or password",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "no_host": "No host found in the discovery data",
+      "ipv6_not_supported": "IPv6 discovery ignored; use the router's IPv4 address",
+      "already_configured": "This router is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Keenetic options",
+        "data": {
+          "enable_mesh": "Enable mesh nodes",
+          "update_interval": "Update interval (seconds)"
+        }
+      }
+    }
+  }
+}

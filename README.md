@@ -1,134 +1,68 @@
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
-[![GitHub Release](https://img.shields.io/github/v/release/akinin/ha_keenetic?style=flat&color=%23A349A4)](https://github.com/akinin/ha_keenetic)
+[![GitHub Release](https://img.shields.io/github/v/release/karaagacmehmet/ha_keenetic?style=flat&color=%23A349A4)](https://github.com/karaagacmehmet/ha_keenetic/releases)
 
 # Keenetic Router Integration for Home Assistant
-[Russian ver.](README_RU.md)
 
-This is a Home Assistant custom integration for Keenetic Routers. It provides detailed information about your Keenetic router including WiFi networks, ethernet ports, and mesh network status.
+[Türkçe](README_TR.md)
+
+A Home Assistant custom integration for Keenetic routers: system information, Wi-Fi networks, ethernet ports, mesh nodes, mobile (LTE) interfaces, and router reboot.
+
+This project is a modified version of [akinin/ha_keenetic](https://github.com/akinin/ha_keenetic) (MIT licence), updated for KeeneticOS 5.x.
 
 ## Features
 
-- Monitor router system information (CPU, memory, uptime)
-- Control WiFi networks (enable/disable)
-- Control Mobile networks (enable/disable)
-- View ethernet port status and statistics
-- Monitor mesh network nodes
-- View detailed interface statistics
-
+- System information (CPU, memory, uptime), ethernet port status and statistics, mesh nodes
+- **Wi-Fi switches per network and band** (e.g. *Guest 2.4GHz*, *Guest 5GHz*), behaving exactly like the router web UI
+- Mobile (USB LTE) interface switch
+- **Reboot router** button (under the device's configuration entities)
+- Works with the login of KeeneticOS 5.x (NDW4, Argon2id) and older firmware (NDW2); the right method is chosen automatically
 
 ## Installation
 
-### HACS (Recommended)
+### HACS (custom repository)
 
-1. Open HACS
-2. Click on "Integrations"
-3. Click the "+" button
-4. Search for "Keenetic Router"
-5. Click "Install"
-6. Restart Home Assistant
+1. HACS -> three-dot menu -> **Custom repositories**
+2. Repository: `https://github.com/karaagacmehmet/ha_keenetic`, category: **Integration**
+3. Install **Keenetic Router**, then restart Home Assistant
+4. Updates appear in HACS whenever a new release is published here
 
-### Manual Installation
+### Manual
 
-1. Download the latest release
-2. Copy the `ha_keenetic` folder to your `custom_components` directory
-3. Restart Home Assistant
+Copy `custom_components/ha_keenetic` into your Home Assistant `config/custom_components/` folder and restart.
 
-### Important Points
+## Setup
 
-The integration communicates with the router via REST API, for which you need to configure port forwarding:
+*Settings -> Devices & services -> Add integration -> Keenetic Router*
 
-1. Access your router's web interface
-2. Go to "Port Forwarding" > "Add rule"
-3. Configure the following parameters:
-   - Enable rule: ✓ (enabled)
-   - Description: rest api
-   - Input: Other destination
-   - IP address: 192.168.1.0 (local network address where HomeAssistant is located)
-   - Subnet mask: 255.255.255.0 (/24)
-   - Output: This Keenetic device
-   - Protocol: TCP
-   - Rule type: Single port
-   - Open the port: 81
-   - Redirect to port: 79
-   - Work schedule: Always on
+| Field | Value |
+|---|---|
+| Host | the router's **IPv4** address, e.g. `192.168.1.1` |
+| Port | `80` (the router web interface) |
+| Username / password | `admin`, or a separate router user |
 
-![Rest API](images/0.png)
+A separate user works if it has the **Web interface** permission. (Tested on Hero 4G+, KeeneticOS 5.2: a user with only "Web interface" and limited rights could read data and switch networks.) Users created on KeeneticOS 5.x can only log in with the NDW4 method, which this version supports.
 
-⚠️ Security Recommendation:
-For enhanced security, it is recommended to configure Firewall rules to allow REST API access only from your Home Assistant IP address. This helps protect the router from unauthorized access within the local network.
+The old method (port forwarding `81 -> 79`, no login) still works as a fallback if you use it; it is no longer required. If you keep such a rule, restrict it to the Home Assistant IP address.
 
-To enable automatic router discovery, you need to enable UPnP on your Keenetic:
+If the router is discovered automatically (UPnP), only IPv4 discoveries are accepted.
 
-1. Access your router's web interface
-2. Go to "System Settings" > "Component options"
-3. Make sure "UPnP" is enabled:
+## Entities
 
-![UPnP setting](images/0-1.png)
+- **Sensors**: system, Wi-Fi, ethernet, mesh, mobile information
+- **Switches**: one per Wi-Fi network and band; mobile interface
+- **Button**: Reboot router
 
-## Automatic Setup
+### Notes
 
-If UPnP is enabled, the integration will discover the router.
+- Wi-Fi switches change the band list of the network (like ticking "2.4"/"5" in the router UI) and **save the configuration**, as the router UI does. Avoid switching them in very frequent automations.
+- The last remaining band of a network cannot be switched off from Home Assistant; use the router's *Active* switch.
+- After a reboot the router is offline for a few minutes; entities become available again by themselves.
+- Every switch/reboot command writes one line to the Home Assistant log (`Keenetic ... -> HTTP 200, ok=True ... read back: ...`). Include it when reporting a problem.
 
-![Discovered integration](images/1.png)
+## Troubleshooting
 
-## Manual Setup
-
-1. Go to "Settings" > "Devices & services"
-2. Click the "+ ADD INTEGRATION" button
-3. Search for "Keenetic Router"
-4. Enter your router details:
-   - IP address (default: 192.168.1.1)
-   - Port (default: 81)
-   - Username (default: admin)
-   - Password
-
-![Integration search](images/1-1.png)
-
-![Connection form](images/2.png)
-
-![Successful connection](images/3.png)
-
-## Supported Devices
-
-The integration has been tested with the following models:
-- Keenetic Giga
-- Keenetic Hero 4g
-- Keenetic Sprinter SE
-
-Other Keenetic models should also work.
-
-## Available Entities
-
-### Sensors
-- System information (CPU, memory, uptime)
-- WiFi networks status
-- Ethernet ports status
-- Mesh network nodes status
-
-### Switches
-- WiFi networks (enable/disable)
-
-![Sensors](images/4.png)
-
-![Diagnostics](images/5.png)
-
-![WiFi interfaces control](images/7.png)
-
-![WiFi interface control](images/7-1.png)
-
-![WAN information](images/8.png)
-
-Mesh devices information (if available):
-
-![Mesh information](images/9.png)
-
-Mobile devices information (if available):
-![Mobile information](images/10.png)
-
-## Contributing
-
-Any suggestions for improvement are welcome.
+- *Failed to authenticate*: use the IPv4 address and port 80; check the user has the **Web interface** permission. The log line says which step failed (NDW4 phases or NDW2).
+- `tools/keenetic_login_test.py` (Python 3, `pip install cryptography`) tests the login and the endpoints the integration uses from your PC; `tools/keenetic_login_test.sh` is a curl version for the Home Assistant terminal (old NDW2 login only).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT, see [LICENSE](LICENSE). Original work by Anton Akinin.

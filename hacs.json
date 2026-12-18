@@ -1,8 +1,6 @@
 {
   "name": "Keenetic Router",
-  "homeassistant": "2023.1",
-  "country": [ "ALL" ],
-  "render_readme": true,
-  //"zip_release": true,
-  "filename": "ha_keenetic.zip"
+  "homeassistant": "2023.8.0",
+  "country": ["ALL"],
+  "render_readme": true
 }

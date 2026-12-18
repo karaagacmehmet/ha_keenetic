@@ -1,0 +1,38 @@
+{
+  "config": {
+    "flow_title": "{name} ({host})",
+    "step": {
+      "user": {
+        "title": "Keenetic router'a bağlan",
+        "description": "Router'ın web arayüzü portunu (80) ve web arayüzüne giriş yapabilen bir hesabı kullanın.",
+        "data": {
+          "host": "Host (IPv4 adresi)",
+          "username": "Kullanıcı adı",
+          "password": "Şifre",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Router'a bağlanılamadı",
+      "invalid_auth": "Kullanıcı adı veya şifre hatalı",
+      "unknown": "Beklenmeyen hata"
+    },
+    "abort": {
+      "no_host": "Keşif verisinde host bulunamadı",
+      "ipv6_not_supported": "IPv6 keşfi yok sayıldı; router'ın IPv4 adresini kullanın",
+      "already_configured": "Bu router zaten yapılandırılmış"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Keenetic seçenekleri",
+        "data": {
+          "enable_mesh": "Mesh düğümlerini etkinleştir",
+          "update_interval": "Güncelleme aralığı (saniye)"
+        }
+      }
+    }
+  }
+}
