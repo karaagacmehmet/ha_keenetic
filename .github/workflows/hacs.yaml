@@ -20,3 +20,5 @@ jobs:
         uses: "hacs/action@main"
         with:
           category: "integration"
+          # This repository is installed as a HACS custom repository, so it is not in the brands repo.
+          ignore: "brands"

@@ -12,7 +12,7 @@ CONF_PASSWORD = "password"
 
 # Defaults
 DEFAULT_HOST = "192.168.1.1"
-DEFAULT_PORT = 81
+DEFAULT_PORT = 80  # router web interface (supports the /auth session login)
 DEFAULT_USERNAME = "admin"
 DEFAULT_SCAN_INTERVAL = 30
 
@@ -50,7 +50,7 @@ ATTR_INTERFACE_ATTRIBUTES = "attributes"
 MESH_NODE_PREFIX = "mesh_node_"
 
 # Platforms
-PLATFORMS = ["sensor", "switch"]
+PLATFORMS = ["button", "sensor", "switch"]
 
 
 CONF_ENABLE_MESH = "enable_mesh"

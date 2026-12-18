@@ -1,5 +1,6 @@
 """Config flow for Keenetic integration."""
 from typing import Any
+import ipaddress
 import logging
 from urllib.parse import urlparse
 
@@ -52,14 +53,13 @@ class KeeneticConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_validate_input(self, data: dict) -> bool:
         """Validate the user input allows us to connect."""
+        api = KeeneticAPI(
+            host=data[CONF_HOST],
+            username=data[CONF_USERNAME],
+            password=data[CONF_PASSWORD],
+            port=data[CONF_PORT],
+        )
         try:
-            api = KeeneticAPI(
-                host=data[CONF_HOST],
-                username=data[CONF_USERNAME],
-                password=data[CONF_PASSWORD],
-                port=data[CONF_PORT],
-            )
-
             if not await api.authenticate():
                 raise InvalidAuth
 
@@ -75,12 +75,22 @@ class KeeneticConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         except Exception as error:
             _LOGGER.exception("Unexpected exception during validation")
             raise CannotConnect from error
+        finally:
+            await api.close()
 
     async def async_step_ssdp(self, discovery_info: SsdpServiceInfo) -> FlowResult:
         """Handle a discovered Keenetic router."""
         hostname = urlparse(discovery_info.ssdp_location).hostname
         if not hostname:
             return self.async_abort(reason="no_host")
+
+        # The router also advertises itself over IPv6. Never let that overwrite the
+        # stored (IPv4) host, otherwise the integration breaks on the next restart.
+        try:
+            if ipaddress.ip_address(hostname).version != 4:
+                return self.async_abort(reason="ipv6_not_supported")
+        except ValueError:
+            pass  # a DNS name, not an IP literal: fine
 
         await self.async_set_unique_id(discovery_info.upnp.get("serialNumber", hostname))
         self._abort_if_unique_id_configured(updates={CONF_HOST: hostname})

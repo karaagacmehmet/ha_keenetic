@@ -89,7 +89,7 @@ class MobileProcessor:
             for band in ["UsbLte0","UsbLte1"]:
                 async with session.post(
                     f"{base_url}/rci/",
-                    headers={"Authorization": f"Basic {auth_token}"},
+                    headers=({"Authorization": f"Basic {auth_token}"} if auth_token else {}),
                     json={"show": {"interface": {"name": band}}}
                 ) as response:
                     if response.status == 200:

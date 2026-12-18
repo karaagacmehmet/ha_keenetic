@@ -1,13 +1,15 @@
 {
   "domain": "ha_keenetic",
   "name": "Keenetic Router",
-  "codeowners": [ "@akinin" ],
+  "codeowners": [
+    "@karaagacmehmet"
+  ],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/akinin/ha_keenetic",
+  "documentation": "https://github.com/karaagacmehmet/ha_keenetic",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/akinin/ha_keenetic/issues",
+  "issue_tracker": "https://github.com/karaagacmehmet/ha_keenetic/issues",
   "requirements": [],
   "ssdp": [
     {
@@ -19,5 +21,5 @@
       "manufacturer": "ZyXEL Communications Corp."
     }
   ],
-  "version": "1.2.1"
+  "version": "1.4.1"
 }

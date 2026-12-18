@@ -15,7 +15,7 @@ class WiFiProcessor:
             for band in ["WifiMaster0", "WifiMaster1"]:
                 async with session.get(
                     f"{base_url}/rci/interface/{band}",
-                    headers={"Authorization": f"Basic {auth_token}"},
+                    headers=({"Authorization": f"Basic {auth_token}"} if auth_token else {}),
                 ) as response:
                     if response.status == 200:
                         master_data = await response.json()
@@ -25,7 +25,7 @@ class WiFiProcessor:
                             ap_id = f"{band}/AccessPoint{i}"
                             async with session.get(
                                 f"{base_url}/rci/interface/{ap_id}",
-                                headers={"Authorization": f"Basic {auth_token}"},
+                                headers=({"Authorization": f"Basic {auth_token}"} if auth_token else {}),
                             ) as ap_response:
                                 if ap_response.status == 200:
                                     ap_data = await ap_response.json()

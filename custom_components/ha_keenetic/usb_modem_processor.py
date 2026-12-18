@@ -61,7 +61,7 @@ class UsbModemProcessor:
             for band in ["UsbModem0","UsbModem1"]:
                 async with session.post(
                     f"{base_url}/rci/",
-                    headers={"Authorization": f"Basic {auth_token}"},
+                    headers=({"Authorization": f"Basic {auth_token}"} if auth_token else {}),
                     json={"show": {"interface": {"name": band}}}
                 ) as response:
                     if response.status == 200:
